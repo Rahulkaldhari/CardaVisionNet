@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .password-strength {
+            height: 8px;
+            margin-top: 5px;
+            border-radius: 4px;
+        }
+
+        .strength-weak {
+            background-color: #dc3545;
+        }
+
+        .strength-medium {
+            background-color: #ffc107;
+        }
+
+        .strength-strong {
+            background-color: #28a745;
+        }
+    </style>
+</head>
+
+<body>
+    {% include 'navbar.html' %}
+
+    <!-- Register Form -->
+    <div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+        <div class="shadow-lg rounded p-5" style="width: 100%; max-width: 500px; background-color: #c1e4d6">
+            <h2 class="text-center mb-4">Create an Account</h2>
+            <form action="/register" method="post">
+                <!-- Username Field -->
+                <div class="mb-3">
+                    <label for="name" class="form-label">Username</label>
+                    <input type="text" class="form-control" name="name" id="name" required>
+                    <div class="invalid-feedback">Please enter a username.</div>
+                </div>
+
+                <!-- Email Field -->
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control" name="email" id="email" required>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+
+                <!-- New Password Field -->
+                <div class="mb-3 position-relative">
+                    <label for="newPass" class="form-label">Create New Password</label>
+                    <input type="password" class="form-control" name="newPass" id="newPass" required>
+                    <span class="text-primary position-absolute" style="right: 10px; top: 60%; transform: translateY(-50%); cursor: pointer;" 
+                          onclick="togglePasswordVisibility('newPass')" data-target="newPass">Show</span>
+                    <div id="password-strength" class="password-strength"></div>
+                    <div class="invalid-feedback">Please create a password.</div>
+                </div>
+
+                <!-- Confirm Password Field -->
+                <div class="mb-3 position-relative">
+                    <label for="confPass" class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" name="confPass" id="confPass" required>
+                    <span class="text-primary position-absolute" style="right: 10px; top: 70%; transform: translateY(-50%); cursor: pointer;" 
+                          onclick="togglePasswordVisibility('confPass')" data-target="confPass">Show</span>
+                    <div class="invalid-feedback">Passwords must match.</div>
+                </div>
+
+                <!-- Register Button -->
+                <div class="mb-3 d-flex justify-content-end">
+                    <button type="submit" class="btn btn-success w-100">Register</button>
+                </div>
+            </form>
+            <hr>
+            <div class="text-center">
+                <p>Already have an account? <a href="/login" class="btn btn-link">Login</a></p>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Toggle password visibility
+        function togglePasswordVisibility(target) {
+            const passwordField = document.getElementById(target);
+            const toggleIcon = document.querySelector(`[data-target="${target}"]`);
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                toggleIcon.textContent = "Hide";
+            } else {
+                passwordField.type = "password";
+                toggleIcon.textContent = "Show";
+            }
+        }
+
+        // Password Strength Checker
+        document.getElementById('newPass').addEventListener('input', function () {
+            const password = this.value;
+            const strengthBar = document.getElementById('password-strength');
+            if (password.length === 0) {
+                strengthBar.style.width = "0%";
+                strengthBar.className = 'password-strength';
+            } else if (password.length < 6) {
+                strengthBar.style.width = "33%";
+                strengthBar.className = 'password-strength strength-weak';
+            } else if (password.length < 10) {
+                strengthBar.style.width = "66%";
+                strengthBar.className = 'password-strength strength-medium';
+            } else {
+                strengthBar.style.width = "100%";
+                strengthBar.className = 'password-strength strength-strong';
+            }
+        });
+
+        // Bootstrap form validation
+        (() => {
+            'use strict';
+            const forms = document.querySelectorAll('form');
+            Array.from(forms).forEach(form => {
+                form.addEventListener('submit', event => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                }, false);
+            });
+        })();
+    </script>
+    <!-- Footer -->
+    {% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="static/css/styles.css">
+</head>
+
+<body>
+    {% include 'navbar.html' %}
+
+    <div class="container mt-5">
+        <!-- Our Mission Section -->
+        <div class="row align-items-center mb-5">
+            <div class="col-md-6">
+                <h2 class="section-title">Our Mission</h2>
+                <p class="fs-5">
+                    Our mission is to empower cardamom growers with the tools they need to safeguard their crops and achieve
+                    optimal yields. By providing an accurate and accessible disease detection platform, we aim to revolutionize 
+                    the cultivation of cardamom, ensuring healthy plants, sustainable practices, and a thriving agricultural community.
+                </p>
+            </div>
+            <div class="col-md-6 text-center">
+                <img src="/static/images/bg/mission.png" alt="Our Mission" class="img-fluid rounded shadow-sm">
+            </div>
+        </div>
+
+        <!-- Our Story Section -->
+        <div class="row align-items-center mb-5">
+            <div class="col-md-6 order-md-2">
+                <h2 class="section-title">Our Team</h2>
+                <p class="fs-5">
+                    Our dedicated team of agricultural experts, data scientists, and software developers is passionate
+                    about harnessing technology to improve the lives of cardamom farmers. With a deep understanding of
+                    cardamom cultivation and a commitment to innovation, we strive to create solutions that address the 
+                    challenges faced by growers and promote sustainable agricultural practices.
+                </p>
+            </div>
+            <div class="col-md-6 text-center order-md-1">
+                <img src="/static/images/bg/team.png" alt="Our Story" class="img-fluid rounded shadow-sm">
+            </div>
+        </div>
+
+        <!-- Our Technology Section -->
+        <div class="row align-items-center mb-5">
+            <div class="col-md-6">
+                <h2 class="section-title">Our Technology</h2>
+                <p class="fs-5">
+                    Our disease detection model is powered by cutting-edge deep learning techniques, including DenseNet,
+                    InceptionV3, and EfficientNetV2B0 architectures. These advanced models have been meticulously trained on
+                    a vast dataset of cardamom leaf images, enabling them to accurately identify and classify various
+                    diseases with exceptional precision.
+                </p>
+                <a href="/model" class="btn btn-primary mt-3">Learn More</a>
+            </div>
+            <div class="col-md-6 text-center">
+                <img src="/static/images/bg/tech.png" alt="Our Technology" class="img-fluid rounded shadow-sm">
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+    {% include 'footer.html' %}
+</body>
+</html>

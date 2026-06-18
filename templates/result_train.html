@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Training Result</title>
+</head>
+
+<body>
+    {% include 'navbar.html' %}
+    
+    <div class="container p-4 mt-5">
+        <h1 class="text-center mb-4 shadowx">Training Results of Deep Learning Models</h1>
+        <p class="text-center fs-5 shadowx">A detailed comparison of different deep learning architectures based on their training and test accuracy, accompanied by graphical insights.</p>
+    </div>
+
+    <!-- EfficientNet Section -->
+    <div class="container shadow-lg p-4 mt-4 rounded" style="background-color: #D0E8C5" >
+        <h2 class="text-center fw-semibold mb-3">EfficientNet</h2>
+        <p class="fs-5"><b>Training Accuracy:</b> 98.49%</p>
+        <p class="fs-5"><b>Test Accuracy:</b> 100%</p>
+        <p class="fs-5"><b>Model Description:</b> EfficientNet is an optimized model architecture that balances accuracy, efficiency, and model size. It uses MBConv layers and SE blocks to ensure high representational power and efficient computations.</p>
+        <hr>
+        <div class="container d-flex align-items-center justify-content-center">
+            <img src="../static/Models/output.png" alt="EfficientNet Graph" class="img-fluid rounded" style="width:80%; height:70%;">
+        </div>
+        <div class="text-center mt-3">
+            <a href="https://viso.ai/deep-learning/efficientnet" class="btn btn-primary" target="_blank">Learn More About EfficientNet</a>
+        </div>
+    </div>
+
+    <!-- DenseNet Section -->
+    <div class="container shadow-lg p-4 mt-5 rounded" style="background-color: #c5d7e8" >
+        <h2 class="text-center fw-semibold mb-3">DenseNet</h2>
+        <p class="fs-5"><b>Training Accuracy:</b> 89.09%</p>
+        <p class="fs-5"><b>Test Accuracy:</b> 97.77%</p>
+        <p class="fs-5"><b>Model Description:</b> DenseNet uses dense connections between layers, where each layer receives input from all previous layers. This encourages feature reuse and helps reduce the number of parameters.</p>
+        <hr>
+        <div class="container d-flex align-items-center justify-content-center">
+            <img src="../static/Models/output_densenet.png" alt="DenseNet Graph" class="img-fluid rounded" style="width:80%; height:70%;">
+        </div>
+        <div class="text-center mt-3">
+            <a href="https://www.deepchecks.com/glossary/densenet" class="btn btn-primary" target="_blank">Learn More About DenseNet</a>
+        </div>
+    </div>
+
+    <!-- InceptionV3 Section -->
+    <div class="container shadow-lg p-4 mt-5 rounded" style="background-color: #E5E1DA">
+        <h2 class="text-center fw-semibold mb-3">InceptionV3</h2>
+        <p class="fs-5"><b>Training Accuracy:</b> 81.82%</p>
+        <p class="fs-5"><b>Test Accuracy:</b> 76.81%</p>
+        <p class="fs-5"><b>Model Description:</b> InceptionV3 is a deep learning architecture designed for large-scale image classification. It uses inception modules that combine multiple filter sizes to capture different feature scales.</p>
+        <hr>
+        <div class="container d-flex align-items-center justify-content-center">
+            <img src="../static/Models/output_inceptionV3.png" alt="InceptionV3 Graph" class="img-fluid rounded" style="width:80%; height:70%;">
+        </div>
+        <div class="text-center mt-3">
+            <a href="https://www.activeloop.ai/resources/glossary/inception-v-3" class="btn btn-primary" target="_blank">Learn More About InceptionV3</a>
+        </div>
+    </div>
+    <!-- Footer -->
+    {% include 'footer.html' %}
+</body>
+</html>

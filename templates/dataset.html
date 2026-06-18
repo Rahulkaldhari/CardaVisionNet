@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        
+    </style>
+    <title>Dataset</title>
+</head>
+<body>
+    {% include 'navbar.html' %}
+
+    <!-- Hero Section -->
+    <div class="hero-section container" style="margin-top: 30px;background-color: #a0bcbf;">
+        <h1>Data-Driven Accuracy</h1>
+        <p>
+            Explore our extensive cardamom leaf image dataset, the foundation of our accurate disease detection
+            models. From healthy leaves to a variety of diseases, our curated dataset is a treasure trove for researchers and developers.
+        </p>
+    </div>
+
+    <!-- Features Section -->
+    <div class=" container p-3 shadow mt-5">
+        <h3 class="fw-semibold text-center"><span style="font-size: 2rem;">Key Features</span></h3>
+    <div class="container">
+        <div class="features-section">
+            <div class="feature-card" style="background-color: #DFF2EB;">
+                <h3>Extensive Variety</h3>
+                <ul>
+                    <li>Images of leaves affected by various diseases for diverse training.</li>
+                    <li>Healthy leaf images to establish a strong baseline.</li>
+                </ul>
+            </div>
+            <div class="feature-card" style="background-color: #DFF2EB;">
+                <h3>High-Quality Images</h3>
+                <ul>
+                    <li>Sharp, high-resolution images under controlled conditions.</li>
+                    <li>Consistent lighting ensures uniformity for analysis.</li>
+                </ul>
+            </div>
+            <div class="feature-card" style="background-color: #DFF2EB;">
+                <h3>Accurate Labeling</h3>
+                <ul>
+                    <li>Meticulously labeled images with expert input.</li>
+                    <li>Detailed annotations for thorough research insights.</li>
+                </ul>
+            </div>
+            <div class="feature-card" style="background-color: #DFF2EB;">
+                <h3>Free and Accessible</h3>
+                <ul>
+                    <li>Download the dataset without restrictions.</li>
+                    <li>Easy-to-use format for seamless integration.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Download Section -->
+    <div class="download-section container" style="background-color: #acd2c9">
+        <div class="text">
+            <h2>Explore the Dataset</h2>
+            <p>Gain access to our dataset for your research or development needs. Download it now in a user-friendly format.</p>
+        </div>
+        <a href="../static/Cardamom_Plant_Dataset.zip" download="Cardamom_Plant_Dataset.zip">Download Now</a>
+    </div>
+
+    <!-- Sample Images Section -->
+    <div class="sample-images-section container">
+        <h2>Sample Images</h2>
+        <div class="sample-images">
+            <div class="sample">
+                <img src="../static/images/samples/C_Blight196.jpg" alt="Blight">
+                <p>Blight</p>
+            </div>
+            <div class="sample">
+                <img src="../static/images/samples/Healthy (267).jpg" alt="Healthy">
+                <p>Healthy</p>
+            </div>
+            <div class="sample">
+                <img src="../static/images/samples/IMG20210606164005.jpg" alt="Phylosticta_LS">
+                <p>Phylosticta_LS</p>
+            </div>
+            <div class="sample">
+                <img src="../static/images/samples/C_Blight23.jpg" alt="Blight">
+                <p>Blight</p>
+            </div>
+            <div class="sample">
+                <img src="../static/images/samples/C_Blight85.jpg" alt="Blight">
+                <p>Blight</p>
+            </div>
+            <div class="sample">
+                    <img src="../static/images/samples/Healthy (280).jpg" alt="Blight">
+                    <p>Healthy</p>
+            </div>
+            <div class="sample">
+                    <img src="../static/images/samples/IMG20210606165050.jpg" alt="Blight">
+                    <p>Phylosticta_LS</p>
+            </div>
+            <div class="sample">
+                    <img src="../static/images/samples/IMG20210606165323.jpg" alt="Blight">
+                    <p>Phylosticta_LS</p>
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+    {% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,9 @@
+env/
+__pycache__/
+instance/
+*.pyc
+*.h5
+*.keras
+*.pkl
+.ipynb_checkpoints/
+static/models/

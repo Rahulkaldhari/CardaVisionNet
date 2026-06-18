@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+        }
+    </style>
+    <script>
+        // Function to toggle password visibility
+        function togglePasswordVisibility(target) {
+            const passwordField = document.getElementById(target);
+            const toggleIcon = document.querySelector(`[data-target="${target}"]`);
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                toggleIcon.textContent = "Hide";
+            } else {
+                passwordField.type = "password";
+                toggleIcon.textContent = "Show";
+            }
+        }
+    </script>
+</head>
+
+<body>
+    {% include 'navbar.html' %}
+
+    <!-- Main Container -->
+    <div class="login-container d-flex">
+        <!-- Left Section: Login -->
+        <div class="left-section w-50">
+            <h2 class="mb-4">Welcome back,</h2>
+            {% if error %}
+            <p class="text-danger">{{ error }}</p>
+            {% endif %}
+            <form action="/login" method="post">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" name="username" id="username"
+                        placeholder="Enter your username">
+                </div>
+                <div class="mb-3 position-relative">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" name="password" id="password"
+                        placeholder="Enter your password">
+                    <span class="text-primary position-absolute"
+                        style="right: 10px; top: 70%; transform: translateY(-50%); cursor: pointer;"
+                        onclick="togglePasswordVisibility('password')" data-target="password">Show</span>
+                </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" name="rememberMe" id="rememberMe">
+                    <label class="form-check-label" for="rememberMe">Remember Me</label>
+                </div>
+                <button type="submit" class="btn btn-custom w-100">Sign In</button>
+            </form>
+        </div>
+
+        <!-- Right Section: Sign Up -->
+        <div class="right-section w-50 position-relative">
+            <div class="overlay">
+                <div>
+                    <h2>New here?</h2>
+                    <p>Sign up and discover a great amount of new opportunities.</p>
+                    <a class="btn" href="/register">Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+    {% include 'footer.html' %}
+</body>
+
+</html>
